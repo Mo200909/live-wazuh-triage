@@ -1,0 +1,2455 @@
+[
+  {
+    "id": "Pf7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:57:55.867+0000",
+    "rule": {
+      "id": "501",
+      "level": 3,
+      "description": "New wazuh agent connected.",
+      "groups": [
+        "ossec"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "target->any"
+    },
+    "location": "wazuh-agent",
+    "full_log": "ossec: Agent started: 'target->any'."
+  },
+  {
+    "id": "Pv7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:57:56.899+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 04:57:43 target-vm-VirtualBox sudo[8426]: pam_unix(sudo:session): session closed for user root"
+  },
+  {
+    "id": "P_7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:57:56.911+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": [
+        "pam",
+        "syslog",
+        "authentication_success"
+      ],
+      "mitre": {
+        "technique": [
+          "Valid Accounts"
+        ],
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "uid": "1000",
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 04:57:43 target-vm-VirtualBox sudo[8550]: pam_unix(sudo:session): session opened for user root(uid=0) by target-vm(uid=1000)"
+  },
+  {
+    "id": "QP7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:57:56.921+0000",
+    "rule": {
+      "id": "5403",
+      "level": 4,
+      "description": "First time user executed sudo.",
+      "groups": [
+        "syslog",
+        "sudo"
+      ],
+      "mitre": {
+        "technique": [
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      }
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/target-vm",
+      "command": "/usr/bin/grep -A1 <server> /var/ossec/etc/ossec.conf"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 04:57:43 target-vm-VirtualBox sudo[8550]: target-vm : TTY=/dev/pts/0 ; PWD=/home/target-vm ; USER=root ; COMMAND=/usr/bin/grep -A1 <server> /var/ossec/etc/ossec.conf"
+  },
+  {
+    "id": "Qf7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:57:56.931+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 04:57:43 target-vm-VirtualBox sudo[8550]: pam_unix(sudo:session): session closed for user root"
+  },
+  {
+    "id": "Qv7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:57:59.181+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/ls",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/ls' detected. Signature used: 'bash|^/bin/sh|dev/[^clu]|\\.tmp/lsfile|duarawkz|/prof|/security|file\\.h' (Generic)."
+  },
+  {
+    "id": "Q_7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:57:59.728+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/ls",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/ls' detected. Signature used: 'bash|^/bin/sh|dev/[^clu]|\\.tmp/lsfile|duarawkz|/prof|/security|file\\.h' (Generic)."
+  },
+  {
+    "id": "RP7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:00.150+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/env",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/env' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Rf7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:00.548+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/env",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/env' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Rv7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:00.964+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/echo",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/echo' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "R_7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:01.433+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/echo",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/echo' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "SP7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:01.888+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/chown",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/chown' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Sf7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:02.286+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/chown",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/chown' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Sv7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:02.677+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/chmod",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/chmod' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "S_7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:03.143+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/chmod",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/chmod' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "TP7QkaIBsRKNXf0MbedL",
+    "timestamp": "2026-12-20T04:58:03.460+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/chgrp",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/chgrp' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Tf7QkaIBsRKNXf0Mb-e1",
+    "timestamp": "2026-12-20T04:58:03.836+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/chgrp",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/chgrp' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Tv7QkaIBsRKNXf0Mb-e1",
+    "timestamp": "2026-12-20T04:58:04.213+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/cat",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/cat' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "T_7QkaIBsRKNXf0Mc-eg",
+    "timestamp": "2026-12-20T04:58:04.591+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/cat",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/cat' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cl]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "UP7QkaIBsRKNXf0Mc-eg",
+    "timestamp": "2026-12-20T04:58:05.022+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/uname",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/uname' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Uf7QkaIBsRKNXf0Mc-eg",
+    "timestamp": "2026-12-20T04:58:05.379+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/uname",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/uname' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Uv7QkaIBsRKNXf0Mc-eg",
+    "timestamp": "2026-12-20T04:58:05.787+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/date",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/date' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cfhlnrstuw]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "U_7QkaIBsRKNXf0Me-dv",
+    "timestamp": "2026-12-20T04:58:06.627+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/date",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/date' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cfhlnrstuw]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "VP7QkaIBsRKNXf0Mf-dZ",
+    "timestamp": "2026-12-20T04:58:08.006+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/bin/md5sum",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/bin/md5sum' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cfhlnrstuw]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Vf7QkaIBsRKNXf0Mf-dZ",
+    "timestamp": "2026-12-20T04:58:08.015+0000",
+    "rule": {
+      "id": "510",
+      "level": 7,
+      "description": "Host-based anomaly detection event (rootcheck).",
+      "groups": [
+        "ossec",
+        "rootcheck"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "file": "/usr/bin/md5sum",
+      "title": "Trojaned version of file detected."
+    },
+    "location": "rootcheck",
+    "full_log": "Trojaned version of file '/usr/bin/md5sum' detected. Signature used: 'bash|^/bin/sh|file\\.h|proc\\.h|/dev/[^cfhlnrstuw]|^/bin/.*sh' (Generic)."
+  },
+  {
+    "id": "Vv7QkaIBsRKNXf0Mmuex",
+    "timestamp": "2026-12-20T04:58:12.995+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": [
+        "pam",
+        "syslog",
+        "authentication_success"
+      ],
+      "mitre": {
+        "technique": [
+          "Valid Accounts"
+        ],
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "uid": "1000",
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 04:58:11 target-vm-VirtualBox sudo[8623]: pam_unix(sudo:session): session opened for user root(uid=0) by target-vm(uid=1000)"
+  },
+  {
+    "id": "V_7QkaIBsRKNXf0Mmuex",
+    "timestamp": "2026-12-20T04:58:12.995+0000",
+    "rule": {
+      "id": "5402",
+      "level": 3,
+      "description": "Successful sudo to ROOT executed.",
+      "groups": [
+        "syslog",
+        "sudo"
+      ],
+      "mitre": {
+        "technique": [
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      }
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/target-vm",
+      "command": "/usr/bin/grep -iE enroll|connected|error /var/ossec/logs/ossec.log"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 04:58:11 target-vm-VirtualBox sudo[8623]: target-vm : TTY=/dev/pts/0 ; PWD=/home/target-vm ; USER=root ; COMMAND=/usr/bin/grep -iE enroll|connected|error /var/ossec/logs/ossec.log"
+  },
+  {
+    "id": "WP7QkaIBsRKNXf0Mmuex",
+    "timestamp": "2026-12-20T04:58:12.997+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 04:58:11 target-vm-VirtualBox sudo[8623]: pam_unix(sudo:session): session closed for user root"
+  },
+  {
+    "id": "XP7TkaIBsRKNXf0MH-dB",
+    "timestamp": "2026-12-20T05:01:00.497+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "open",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:00:59 target-vm-VirtualBox kernel: audit: type=1400 audit(1797742859.076:314): apparmor=\"DENIED\" operation=\"open\" class=\"file\" profile=\"snap.firmware-updater.firmware-notifier\" name=\"/proc/sys/vm/max_map_count\" pid=9891 comm=\"firmware-notifi\" requested_mask=\"r\" denied_mask=\"r\" fsuid=1000 ouid=0"
+  },
+  {
+    "id": "ZP7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.609+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": [
+        "pam",
+        "syslog",
+        "authentication_success"
+      ],
+      "mitre": {
+        "technique": [
+          "Valid Accounts"
+        ],
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "gdm-greeter",
+      "uid": "0",
+      "dstuser": "gdm-greeter"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:57 target-vm-VirtualBox (systemd)[10388]: pam_unix(systemd-user:session): session opened for user gdm-greeter(uid=60579) by gdm-greeter(uid=0)"
+  },
+  {
+    "id": "Zf7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.735+0000",
+    "rule": {
+      "id": "52000",
+      "level": 3,
+      "description": "Apparmor messages grouped.",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "userns_create",
+      "status": "AUDIT"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:57 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743757.729:315): apparmor=\"AUDIT\" operation=\"userns_create\" class=\"namespace\" info=\"Userns create - transitioning profile\" profile=\"unconfined\" pid=10427 comm=\"(ubuntu-insigh)\" requested=\"userns_create\" target=\"unprivileged_userns\" execpath=\"/usr/lib/systemd/systemd-executor\""
+  },
+  {
+    "id": "Zv7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.737+0000",
+    "rule": {
+      "id": "52000",
+      "level": 3,
+      "description": "Apparmor messages grouped.",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "userns_create",
+      "status": "AUDIT"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:57 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743757.731:316): apparmor=\"AUDIT\" operation=\"userns_create\" class=\"namespace\" info=\"Userns create - transitioning profile\" profile=\"unconfined\" pid=10426 comm=\"(ubuntu-insigh)\" requested=\"userns_create\" target=\"unprivileged_userns\" execpath=\"/usr/lib/systemd/systemd-executor\""
+  },
+  {
+    "id": "Z_7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.740+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "capable",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:57 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743757.733:317): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"unprivileged_userns\" pid=10427 comm=\"(ubuntu-insigh)\" capability=21  capname=\"sys_admin\""
+  },
+  {
+    "id": "aP7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.742+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "capable",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:57 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743757.735:318): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"unprivileged_userns\" pid=10426 comm=\"(ubuntu-insigh)\" capability=21  capname=\"sys_admin\""
+  },
+  {
+    "id": "af7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.746+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "getattr",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:57 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743757.802:319): apparmor=\"DENIED\" operation=\"getattr\" class=\"file\" info=\"Failed name lookup - disconnected path\" error=-13 profile=\"unprivileged_userns\" name=\"\" pid=10486 comm=\"systemd-detect-\" requested_mask=\"r\" denied_mask=\"r\" fsuid=60579 ouid=0"
+  },
+  {
+    "id": "av7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.834+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "capable",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:58 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743758.095:320): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"fusermount3\" pid=10566 comm=\"fusermount3\" capability=1  capname=\"dac_override\""
+  },
+  {
+    "id": "a_7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.836+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "capable",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:58 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743758.095:321): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"fusermount3\" pid=10566 comm=\"fusermount3\" capability=7  capname=\"setuid\""
+  },
+  {
+    "id": "bP7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.838+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "capable",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:58 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743758.095:322): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"fusermount3\" pid=10567 comm=\"fusermount3\" capability=7  capname=\"setuid\""
+  },
+  {
+    "id": "bf7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.842+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "open",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:58 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743758.152:323): apparmor=\"DENIED\" operation=\"open\" class=\"file\" profile=\"snap-update-ns.snapd-desktop-integration\" name=\"/run/gdm3/home/gdm-greeter/\" pid=10572 comm=\"snap-update-ns\" requested_mask=\"r\" denied_mask=\"r\" fsuid=60579 ouid=60579"
+  },
+  {
+    "id": "bv7gkaIBsRKNXf0M5uei",
+    "timestamp": "2026-12-20T05:15:58.849+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "open",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:15:58 target-vm-VirtualBox kernel: audit: type=1400 audit(1797743758.168:324): apparmor=\"DENIED\" operation=\"open\" class=\"file\" profile=\"/usr/lib/snapd/snap-confine\" name=\"/run/gdm3/\" pid=10425 comm=\"snap-confine\" requested_mask=\"r\" denied_mask=\"r\" fsuid=60579 ouid=0"
+  },
+  {
+    "id": "b_7ikaIBsRKNXf0Mzufr",
+    "timestamp": "2026-12-20T05:18:02.226+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": [
+        "pam",
+        "syslog",
+        "authentication_success"
+      ],
+      "mitre": {
+        "technique": [
+          "Valid Accounts"
+        ],
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "uid": "1000",
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:01 target-vm-VirtualBox sudo[11131]: pam_unix(sudo:session): session opened for user root(uid=0) by target-vm(uid=1000)"
+  },
+  {
+    "id": "cP7ikaIBsRKNXf0Mzufr",
+    "timestamp": "2026-12-20T05:18:02.229+0000",
+    "rule": {
+      "id": "5402",
+      "level": 3,
+      "description": "Successful sudo to ROOT executed.",
+      "groups": [
+        "syslog",
+        "sudo"
+      ],
+      "mitre": {
+        "technique": [
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/target-vm",
+      "command": "/usr/bin/grep -iE fail|invalid /var/log/auth.log"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:01 target-vm-VirtualBox sudo[11131]: target-vm : TTY=/dev/pts/0 ; PWD=/home/target-vm ; USER=root ; COMMAND=/usr/bin/grep -iE fail|invalid /var/log/auth.log"
+  },
+  {
+    "id": "cf7ikaIBsRKNXf0Mzufr",
+    "timestamp": "2026-12-20T05:18:02.231+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:01 target-vm-VirtualBox sudo[11131]: pam_unix(sudo:session): session closed for user root"
+  },
+  {
+    "id": "cv7jkaIBsRKNXf0MMOeO",
+    "timestamp": "2026-12-20T05:18:26.339+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": [
+        "pam",
+        "syslog",
+        "authentication_success"
+      ],
+      "mitre": {
+        "technique": [
+          "Valid Accounts"
+        ],
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "uid": "1000",
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:25 target-vm-VirtualBox sudo[11148]: pam_unix(sudo:session): session opened for user root(uid=0) by target-vm(uid=1000)"
+  },
+  {
+    "id": "c_7jkaIBsRKNXf0MMOeO",
+    "timestamp": "2026-12-20T05:18:26.339+0000",
+    "rule": {
+      "id": "5402",
+      "level": 3,
+      "description": "Successful sudo to ROOT executed.",
+      "groups": [
+        "syslog",
+        "sudo"
+      ],
+      "mitre": {
+        "technique": [
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/target-vm",
+      "command": "/usr/bin/grep -aiE fail|invalid /var/log/auth.log"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:25 target-vm-VirtualBox sudo[11148]: target-vm : TTY=/dev/pts/0 ; PWD=/home/target-vm ; USER=root ; COMMAND=/usr/bin/grep -aiE fail|invalid /var/log/auth.log"
+  },
+  {
+    "id": "dP7jkaIBsRKNXf0MMOeO",
+    "timestamp": "2026-12-20T05:18:26.340+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:25 target-vm-VirtualBox sudo[11148]: pam_unix(sudo:session): session closed for user root"
+  },
+  {
+    "id": "dv7jkaIBsRKNXf0MPOdH",
+    "timestamp": "2026-12-20T05:18:36.365+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": [
+        "pam",
+        "syslog",
+        "authentication_success"
+      ],
+      "mitre": {
+        "technique": [
+          "Valid Accounts"
+        ],
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "uid": "1000",
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:33 target-vm-VirtualBox sudo[11162]: pam_unix(sudo:session): session opened for user root(uid=0) by target-vm(uid=1000)"
+  },
+  {
+    "id": "df7jkaIBsRKNXf0MPOdH",
+    "timestamp": "2026-12-20T05:18:36.365+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:33 target-vm-VirtualBox sudo[11162]: pam_unix(sudo:session): session closed for user root"
+  },
+  {
+    "id": "d_7jkaIBsRKNXf0MPOdH",
+    "timestamp": "2026-12-20T05:18:36.365+0000",
+    "rule": {
+      "id": "5402",
+      "level": 3,
+      "description": "Successful sudo to ROOT executed.",
+      "groups": [
+        "syslog",
+        "sudo"
+      ],
+      "mitre": {
+        "technique": [
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/target-vm",
+      "command": "/usr/bin/grep -A2 localfile /var/ossec/etc/ossec.conf"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:18:33 target-vm-VirtualBox sudo[11162]: target-vm : TTY=/dev/pts/0 ; PWD=/home/target-vm ; USER=root ; COMMAND=/usr/bin/grep -A2 localfile /var/ossec/etc/ossec.conf"
+  },
+  {
+    "id": "fP7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.380+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "admin",
+      "srcip": "127.0.0.1",
+      "srcport": "49310"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:51 target-vm-VirtualBox sshd-session[11179]: Invalid user admin from 127.0.0.1 port 49310"
+  },
+  {
+    "id": "ev7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.382+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "admin",
+      "srcip": "127.0.0.1",
+      "srcport": "49312"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:51 target-vm-VirtualBox sshd-session[11182]: Invalid user admin from 127.0.0.1 port 49312"
+  },
+  {
+    "id": "e_7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.389+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "admin",
+      "srcip": "127.0.0.1",
+      "srcport": "49318"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:51 target-vm-VirtualBox sshd-session[11185]: Invalid user admin from 127.0.0.1 port 49318"
+  },
+  {
+    "id": "ff7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.398+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "admin",
+      "srcip": "127.0.0.1",
+      "srcport": "49334"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:51 target-vm-VirtualBox sshd-session[11188]: Invalid user admin from 127.0.0.1 port 49334"
+  },
+  {
+    "id": "fv7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.413+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "test",
+      "srcip": "127.0.0.1",
+      "srcport": "49342"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:51 target-vm-VirtualBox sshd-session[11191]: Invalid user test from 127.0.0.1 port 49342"
+  },
+  {
+    "id": "f_7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.429+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "test",
+      "srcip": "127.0.0.1",
+      "srcport": "49354"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11194]: Invalid user test from 127.0.0.1 port 49354"
+  },
+  {
+    "id": "gP7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.435+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "test",
+      "srcip": "127.0.0.1",
+      "srcport": "49358"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11197]: Invalid user test from 127.0.0.1 port 49358"
+  },
+  {
+    "id": "gf7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.453+0000",
+    "rule": {
+      "id": "5712",
+      "level": 10,
+      "description": "sshd: brute force trying to get access to the system. Non existent user.",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failures"
+      ],
+      "mitre": {
+        "technique": [
+          "Brute Force"
+        ],
+        "id": [
+          "T1110"
+        ],
+        "tactic": [
+          "Credential Access"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "oracle",
+      "srcip": "127.0.0.1",
+      "srcport": "49378"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11203]: Invalid user oracle from 127.0.0.1 port 49378"
+  },
+  {
+    "id": "gv7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.453+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "test",
+      "srcip": "127.0.0.1",
+      "srcport": "49366"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11200]: Invalid user test from 127.0.0.1 port 49366"
+  },
+  {
+    "id": "g_7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.472+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "oracle",
+      "srcip": "127.0.0.1",
+      "srcport": "49382"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11206]: Invalid user oracle from 127.0.0.1 port 49382"
+  },
+  {
+    "id": "hP7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.478+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "oracle",
+      "srcip": "127.0.0.1",
+      "srcport": "49390"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11209]: Invalid user oracle from 127.0.0.1 port 49390"
+  },
+  {
+    "id": "hf7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.493+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "oracle",
+      "srcip": "127.0.0.1",
+      "srcport": "49406"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11212]: Invalid user oracle from 127.0.0.1 port 49406"
+  },
+  {
+    "id": "hv7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.507+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "labuser",
+      "srcip": "127.0.0.1",
+      "srcport": "49418"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11215]: Invalid user labuser from 127.0.0.1 port 49418"
+  },
+  {
+    "id": "h_7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.512+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "labuser",
+      "srcip": "127.0.0.1",
+      "srcport": "49432"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11218]: Invalid user labuser from 127.0.0.1 port 49432"
+  },
+  {
+    "id": "iP7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.526+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "labuser",
+      "srcip": "127.0.0.1",
+      "srcport": "49434"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11221]: Invalid user labuser from 127.0.0.1 port 49434"
+  },
+  {
+    "id": "if7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.536+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "labuser",
+      "srcip": "127.0.0.1",
+      "srcport": "49450"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11224]: Invalid user labuser from 127.0.0.1 port 49450"
+  },
+  {
+    "id": "iv7kkaIBsRKNXf0MiOd8",
+    "timestamp": "2026-12-20T05:19:53.573+0000",
+    "rule": {
+      "id": "5710",
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "mitre": {
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ],
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "hacker",
+      "srcip": "127.0.0.1",
+      "srcport": "49452"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:19:52 target-vm-VirtualBox sshd-session[11227]: Invalid user hacker from 127.0.0.1 port 49452"
+  },
+  {
+    "id": "i_7lkaIBsRKNXf0MhudC",
+    "timestamp": "2026-12-20T05:20:57.807+0000",
+    "rule": {
+      "id": "5402",
+      "level": 3,
+      "description": "Successful sudo to ROOT executed.",
+      "groups": [
+        "syslog",
+        "sudo"
+      ],
+      "mitre": {
+        "technique": [
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/target-vm",
+      "command": "/usr/bin/grep -aiE sshd.*(invalid|failed) /var/log/auth.log"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:20:56 target-vm-VirtualBox sudo[11245]: target-vm : TTY=/dev/pts/0 ; PWD=/home/target-vm ; USER=root ; COMMAND=/usr/bin/grep -aiE sshd.*(invalid|failed) /var/log/auth.log"
+  },
+  {
+    "id": "jP7lkaIBsRKNXf0MhudC",
+    "timestamp": "2026-12-20T05:20:57.807+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": [
+        "pam",
+        "syslog",
+        "authentication_success"
+      ],
+      "mitre": {
+        "technique": [
+          "Valid Accounts"
+        ],
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "uid": "1000",
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:20:56 target-vm-VirtualBox sudo[11245]: pam_unix(sudo:session): session opened for user root(uid=0) by target-vm(uid=1000)"
+  },
+  {
+    "id": "jf7lkaIBsRKNXf0MhudC",
+    "timestamp": "2026-12-20T05:20:57.832+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:20:56 target-vm-VirtualBox sudo[11245]: pam_unix(sudo:session): session closed for user root"
+  },
+  {
+    "id": "jv7nkaIBsRKNXf0MvOev",
+    "timestamp": "2026-12-20T05:23:31.106+0000",
+    "rule": {
+      "id": "40704",
+      "level": 5,
+      "description": "Systemd: Service exited due to a failure.",
+      "groups": [
+        "local",
+        "systemd"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {},
+    "location": "journald",
+    "full_log": "Dec 20 05:23:29 target-vm-VirtualBox systemd[4440]: update-notifier-crash.service: Main process exited, code=exited, status=1/FAILURE"
+  },
+  {
+    "id": "j_7nkaIBsRKNXf0M9-dG",
+    "timestamp": "2026-12-20T05:23:39.292+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "capable",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:23:38 target-vm-VirtualBox kernel: audit: type=1400 audit(1797744218.248:325): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"fusermount3\" pid=11543 comm=\"fusermount3\" capability=1  capname=\"dac_override\""
+  },
+  {
+    "id": "kP7nkaIBsRKNXf0M9-dG",
+    "timestamp": "2026-12-20T05:23:39.302+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "capable",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:23:38 target-vm-VirtualBox kernel: audit: type=1400 audit(1797744218.248:326): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"fusermount3\" pid=11543 comm=\"fusermount3\" capability=7  capname=\"setuid\""
+  },
+  {
+    "id": "kf7nkaIBsRKNXf0M9-dG",
+    "timestamp": "2026-12-20T05:23:39.312+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "capable",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:23:38 target-vm-VirtualBox kernel: audit: type=1400 audit(1797744218.248:327): apparmor=\"DENIED\" operation=\"capable\" class=\"cap\" profile=\"fusermount3\" pid=11550 comm=\"fusermount3\" capability=7  capname=\"setuid\""
+  },
+  {
+    "id": "kv7nkaIBsRKNXf0M9-dG",
+    "timestamp": "2026-12-20T05:23:39.704+0000",
+    "rule": {
+      "id": "52002",
+      "level": 3,
+      "description": "Apparmor DENIED",
+      "groups": [
+        "local",
+        "syslog",
+        "apparmor"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "extra_data": "mount",
+      "status": "DENIED"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:23:38 target-vm-VirtualBox kernel: audit: type=1400 audit(1797744218.265:328): apparmor=\"DENIED\" operation=\"mount\" class=\"mount\" info=\"failed mntpnt match\" error=-13 profile=\"fusermount3\" name=\"/\" pid=11554 comm=\"fusermount3\" flags=\"rw, rprivate\""
+  },
+  {
+    "id": "k_7nkaIBsRKNXf0M9-dG",
+    "timestamp": "2026-12-20T05:23:42.656+0000",
+    "rule": {
+      "id": "40704",
+      "level": 5,
+      "description": "Systemd: Service exited due to a failure.",
+      "groups": [
+        "local",
+        "systemd"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {},
+    "location": "journald",
+    "full_log": "Dec 20 05:23:40 target-vm-VirtualBox systemd[10388]: mpris-proxy.service: Main process exited, code=exited, status=1/FAILURE"
+  },
+  {
+    "id": "lP7okaIBsRKNXf0MEuee",
+    "timestamp": "2026-12-20T05:23:51.190+0000",
+    "rule": {
+      "id": "1004",
+      "level": 5,
+      "description": "Syslogd exiting (logging stopped).",
+      "groups": [
+        "syslog",
+        "errors"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {},
+    "location": "journald",
+    "full_log": "Dec 20 05:23:50 target-vm-VirtualBox ssh-agent[10541]: exiting on signal 15"
+  },
+  {
+    "id": "lf7okaIBsRKNXf0MEuef",
+    "timestamp": "2026-12-20T05:23:51.282+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "gdm-greeter"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:23:50 target-vm-VirtualBox (sd-pam)[10403]: pam_unix(systemd-user:session): session closed for user gdm-greeter"
+  },
+  {
+    "id": "mf7skaIBsRKNXf0MHefS",
+    "timestamp": "2026-12-20T05:28:15.963+0000",
+    "rule": {
+      "id": "5501",
+      "level": 3,
+      "description": "PAM: Login session opened.",
+      "groups": [
+        "pam",
+        "syslog",
+        "authentication_success"
+      ],
+      "mitre": {
+        "technique": [
+          "Valid Accounts"
+        ],
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "uid": "1000",
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:28:15 target-vm-VirtualBox sudo[11697]: pam_unix(sudo:session): session opened for user root(uid=0) by target-vm(uid=1000)"
+  },
+  {
+    "id": "mv7skaIBsRKNXf0MHefS",
+    "timestamp": "2026-12-20T05:28:15.963+0000",
+    "rule": {
+      "id": "5402",
+      "level": 3,
+      "description": "Successful sudo to ROOT executed.",
+      "groups": [
+        "syslog",
+        "sudo"
+      ],
+      "mitre": {
+        "technique": [
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      }
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "srcuser": "target-vm",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/target-vm",
+      "command": "/usr/bin/grep -aiE sshd.*(invalid|failed) /var/log/auth.log"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:28:15 target-vm-VirtualBox sudo[11697]: target-vm : TTY=/dev/pts/0 ; PWD=/home/target-vm ; USER=root ; COMMAND=/usr/bin/grep -aiE sshd.*(invalid|failed) /var/log/auth.log"
+  },
+  {
+    "id": "mP7skaIBsRKNXf0MHefS",
+    "timestamp": "2026-12-20T05:28:15.963+0000",
+    "rule": {
+      "id": "5502",
+      "level": 3,
+      "description": "PAM: Login session closed.",
+      "groups": [
+        "pam",
+        "syslog"
+      ],
+      "mitre": null
+    },
+    "agent": {
+      "ip": "10.0.2.15",
+      "name": "target",
+      "id": "001"
+    },
+    "data": {
+      "dstuser": "root"
+    },
+    "location": "journald",
+    "full_log": "Dec 20 05:28:15 target-vm-VirtualBox sudo[11697]: pam_unix(sudo:session): session closed for user root"
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "Pv7QkaIBsRKNXf0MbedL",
+    "rule_id": "5502",
+    "label": "benign"
+  },
+  {
+    "id": "P_7QkaIBsRKNXf0MbedL",
+    "rule_id": "5501",
+    "label": "benign"
+  },
+  {
+    "id": "QP7QkaIBsRKNXf0MbedL",
+    "rule_id": "5403",
+    "label": "benign"
+  },
+  {
+    "id": "Qf7QkaIBsRKNXf0MbedL",
+    "rule_id": "5502",
+    "label": "benign"
+  },
+  {
+    "id": "Vv7QkaIBsRKNXf0Mmuex",
+    "rule_id": "5501",
+    "label": "benign"
+  },
+  {
+    "id": "V_7QkaIBsRKNXf0Mmuex",
+    "rule_id": "5402",
+    "label": "benign"
+  },
+  {
+    "id": "WP7QkaIBsRKNXf0Mmuex",
+    "rule_id": "5502",
+    "label": "benign"
+  },
+  {
+    "id": "ZP7gkaIBsRKNXf0M5uei",
+    "rule_id": "5501",
+    "label": "benign"
+  },
+  {
+    "id": "b_7ikaIBsRKNXf0Mzufr",
+    "rule_id": "5501",
+    "label": "benign"
+  },
+  {
+    "id": "cP7ikaIBsRKNXf0Mzufr",
+    "rule_id": "5402",
+    "label": "benign"
+  },
+  {
+    "id": "cf7ikaIBsRKNXf0Mzufr",
+    "rule_id": "5502",
+    "label": "benign"
+  },
+  {
+    "id": "cv7jkaIBsRKNXf0MMOeO",
+    "rule_id": "5501",
+    "label": "benign"
+  },
+  {
+    "id": "c_7jkaIBsRKNXf0MMOeO",
+    "rule_id": "5402",
+    "label": "benign"
+  },
+  {
+    "id": "dP7jkaIBsRKNXf0MMOeO",
+    "rule_id": "5502",
+    "label": "benign"
+  },
+  {
+    "id": "dv7jkaIBsRKNXf0MPOdH",
+    "rule_id": "5501",
+    "label": "benign"
+  },
+  {
+    "id": "df7jkaIBsRKNXf0MPOdH",
+    "rule_id": "5502",
+    "label": "benign"
+  },
+  {
+    "id": "d_7jkaIBsRKNXf0MPOdH",
+    "rule_id": "5402",
+    "label": "benign"
+  },
+  {
+    "id": "fP7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "ev7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "e_7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "ff7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "fv7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "f_7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "gP7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "gf7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5712",
+    "label": "malicious"
+  },
+  {
+    "id": "gv7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "g_7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "hP7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "hf7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "hv7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "h_7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "iP7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "if7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "iv7kkaIBsRKNXf0MiOd8",
+    "rule_id": "5710",
+    "label": "malicious"
+  },
+  {
+    "id": "i_7lkaIBsRKNXf0MhudC",
+    "rule_id": "5402",
+    "label": "benign"
+  },
+  {
+    "id": "jP7lkaIBsRKNXf0MhudC",
+    "rule_id": "5501",
+    "label": "benign"
+  },
+  {
+    "id": "jf7lkaIBsRKNXf0MhudC",
+    "rule_id": "5502",
+    "label": "benign"
+  },
+  {
+    "id": "lf7okaIBsRKNXf0MEuef",
+    "rule_id": "5502",
+    "label": "benign"
+  },
+  {
+    "id": "mf7skaIBsRKNXf0MHefS",
+    "rule_id": "5501",
+    "label": "benign"
+  },
+  {
+    "id": "mv7skaIBsRKNXf0MHefS",
+    "rule_id": "5402",
+    "label": "benign"
+  },
+  {
+    "id": "mP7skaIBsRKNXf0MHefS",
+    "rule_id": "5502",
+    "label": "benign"
+  }
+]

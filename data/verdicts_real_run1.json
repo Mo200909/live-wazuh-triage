@@ -1,0 +1,289 @@
+[
+  {
+    "alert_id": "Pv7QkaIBsRKNXf0MbedL",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a successful PAM login session closure for the user root, and there are no other alerts indicating malicious behavior."
+  },
+  {
+    "alert_id": "P_7QkaIBsRKNXf0MbedL",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The user target-vm is frequently logging in and using sudo to gain root privileges, which is a normal administrative activity."
+  },
+  {
+    "alert_id": "QP7QkaIBsRKNXf0MbedL",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The activity consists of repeated successful sudo commands and login sessions, which are normal user behavior."
+  },
+  {
+    "alert_id": "Qf7QkaIBsRKNXf0MbedL",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a normal PAM login session closure for the user root, with no signs of malicious activity."
+  },
+  {
+    "alert_id": "Vv7QkaIBsRKNXf0Mmuex",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "Normal sudo session by an already-logged-in user."
+  },
+  {
+    "alert_id": "V_7QkaIBsRKNXf0Mmuex",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a successful sudo command executed by the user target-vm to become the root user, which is a legitimate administrative action."
+  },
+  {
+    "alert_id": "WP7QkaIBsRKNXf0Mmuex",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a normal PAM login session closure for the user root, with no signs of malicious activity."
+  },
+  {
+    "alert_id": "ZP7gkaIBsRKNXf0M5uei",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a successful PAM login session for the user gdm-greeter, which is a normal login event."
+  },
+  {
+    "alert_id": "b_7ikaIBsRKNXf0Mzufr",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "Repeated successful `sudo` commands by an already-logged-in user, no signs of malicious activity."
+  },
+  {
+    "alert_id": "cP7ikaIBsRKNXf0Mzufr",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The repeated successful sudo commands by the user 'target-vm' are part of legitimate administrative activities."
+  },
+  {
+    "alert_id": "cf7ikaIBsRKNXf0Mzufr",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a successful PAM login session closure for the user root, which is a normal and benign event."
+  },
+  {
+    "alert_id": "cv7jkaIBsRKNXf0MMOeO",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a successful PAM login session and repeated sudo commands, which are consistent with normal user behavior."
+  },
+  {
+    "alert_id": "c_7jkaIBsRKNXf0MMOeO",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert describes a normal sudo command executed by the user 'target-vm' to become the 'root' user, which is a common administrative action."
+  },
+  {
+    "alert_id": "dP7jkaIBsRKNXf0MMOeO",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a normal PAM login session closure for the user root, which is consistent with legitimate administrative activity."
+  },
+  {
+    "alert_id": "dv7jkaIBsRKNXf0MPOdH",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alerts show repeated successful sudo sessions by the user `target-vm` to `root`, which is consistent with normal administrative activity."
+  },
+  {
+    "alert_id": "df7jkaIBsRKNXf0MPOdH",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a normal PAM login session for the user root, and there are no other alerts suggesting malicious activity."
+  },
+  {
+    "alert_id": "d_7jkaIBsRKNXf0MPOdH",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert describes a successful sudo command by the user 'target-vm' to become the 'root' user, which is a normal administrative action."
+  },
+  {
+    "alert_id": "fP7kkaIBsRKNXf0MiOd8",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "Repeated failed login attempts are originating from the local machine and the user 'admin' is a common test user."
+  },
+  {
+    "alert_id": "ev7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts for non-existent usernames indicate a brute-force attack."
+  },
+  {
+    "alert_id": "e_7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts for non-existent users"
+  },
+  {
+    "alert_id": "ff7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent usernames from the same source IP."
+  },
+  {
+    "alert_id": "fv7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent usernames from the same source IP indicate a brute-force attack."
+  },
+  {
+    "alert_id": "f_7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent usernames from the same source IP and user indicate a brute-force attack."
+  },
+  {
+    "alert_id": "gP7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts for non-existent users, indicating a brute-force attack."
+  },
+  {
+    "alert_id": "gf7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110",
+    "reason": "Repeated failed login attempts for the same user and source IP indicate a brute-force attack."
+  },
+  {
+    "alert_id": "gv7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent users, indicative of a brute-force attack."
+  },
+  {
+    "alert_id": "g_7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent users, indicating a brute-force attack."
+  },
+  {
+    "alert_id": "hP7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts for the user 'oracle' from the same source IP '127.0.0.1' indicate a brute-force attack."
+  },
+  {
+    "alert_id": "hf7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent usernames, indicative of a brute-force attack."
+  },
+  {
+    "alert_id": "hv7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent usernames, indicating a brute-force attack."
+  },
+  {
+    "alert_id": "h_7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent usernames from the same source IP and user, indicating a brute-force attack."
+  },
+  {
+    "alert_id": "iP7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent usernames indicate a brute-force attack."
+  },
+  {
+    "alert_id": "if7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts for multiple users, including labuser, indicate a brute-force attack."
+  },
+  {
+    "alert_id": "iv7kkaIBsRKNXf0MiOd8",
+    "verdict": "malicious",
+    "severity": "high",
+    "attack_technique": "T1110.001",
+    "reason": "Repeated failed login attempts using non-existent usernames from the same source IP indicate a brute-force attack."
+  },
+  {
+    "alert_id": "i_7lkaIBsRKNXf0MhudC",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The repeated successful sudo commands by the user target-vm are consistent with normal user behavior."
+  },
+  {
+    "alert_id": "jP7lkaIBsRKNXf0MhudC",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a normal PAM login session initiated by an already-logged-in user, which is a benign event."
+  },
+  {
+    "alert_id": "jf7lkaIBsRKNXf0MhudC",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert is part of a series of successful sudo sessions and login sessions, indicating normal user activity."
+  },
+  {
+    "alert_id": "lf7okaIBsRKNXf0MEuef",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a normal PAM login session closure for user gdm-greeter, with no other suspicious activity observed."
+  },
+  {
+    "alert_id": "mf7skaIBsRKNXf0MHefS",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a successful PAM login session and repeated sudo commands by the user 'target-vm', which are consistent with legitimate administrative activities."
+  },
+  {
+    "alert_id": "mv7skaIBsRKNXf0MHefS",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The user 'target-vm' is consistently logging in and executing sudo commands, with no evidence of failed logins or invalid usernames."
+  },
+  {
+    "alert_id": "mP7skaIBsRKNXf0MHefS",
+    "verdict": "benign",
+    "severity": "low",
+    "attack_technique": "none",
+    "reason": "The alert indicates a normal PAM login session for the root user, which is a typical administrative activity."
+  }
+]
