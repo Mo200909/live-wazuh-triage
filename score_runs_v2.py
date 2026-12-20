@@ -1,5 +1,6 @@
 # score_runs.py — Day 3: score every saved run against the answer key and print a README-ready table.
-# Reads data/verdicts_run*.json + data/ground_truth.json. Usage: python score_runs.py
+# Reads data/verdicts*run*.json (e.g. verdicts_run1.json or verdicts_real_run1.json) + data/ground_truth.json
+# Usage: python score_runs.py
 
 import json
 from pathlib import Path
@@ -17,13 +18,16 @@ def score(path):
     correct = sum(verdicts.get(a) == lbl for a, lbl in truth.items())
     return correct, missed, false_alarms
 
-# --- Table: one markdown row per run file, IDs shortened to their number ---
+# --- Table: one markdown row per run file, IDs shortened ---
 def short(ids):
-    return ", ".join(a.split("-")[1] for a in ids) or "—"
+    # alert ids may be "synthetic-003" (take the number) or an indexer hash (take first 8 chars)
+    def shortid(a):
+        return a.split("-")[1] if "-" in a and a.split("-")[1].isdigit() else a[:8]
+    return ", ".join(shortid(a) for a in ids) or "—"
 
-runs = sorted(DATA.glob("verdicts_run*.json"))
+runs = sorted(DATA.glob("verdicts*run*.json"))
 if not runs:
-    raise SystemExit("No data/verdicts_run*.json files found — rename your run outputs first.")
+    raise SystemExit("No data/verdicts*run*.json files found — rename your run outputs first.")
 
 n_mal = sum(v == "malicious" for v in truth.values())
 n_ben = len(truth) - n_mal
