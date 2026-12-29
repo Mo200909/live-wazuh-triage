@@ -61,6 +61,12 @@
 
 ---
 
+## Build note
+
+Claude wrote the scripts. I set up Wazuh and the VMs, ran the attack, and scored the results.
+
+---
+
 ## Run it
 
 ```powershell
